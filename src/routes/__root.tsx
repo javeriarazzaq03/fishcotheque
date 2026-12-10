@@ -12,6 +12,12 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { Header } from "@/components/site/Header";
+import { Footer } from "@/components/site/Footer";
+import { MobileBar } from "@/components/site/MobileBar";
+import { DemoLabel } from "@/components/site/DemoLabel";
+import { Loader } from "@/components/site/Loader";
+import { SmoothScroll } from "@/components/site/SmoothScroll";
 
 function NotFoundComponent() {
   return (
@@ -81,21 +87,24 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "Fishcotheque · Retro fish & chips under the Waterloo railway bridge" },
+      { name: "description", content: "Concept demo for Fishcotheque, the retro fish and chip shop at 79A Waterloo Rd, London." },
+      { name: "robots", content: "noindex, nofollow" },
+      { name: "theme-color", content: "#0B1F3A" },
+      { property: "og:title", content: "Fishcotheque (concept demo)" },
+      { property: "og:description", content: "Retro fish & chips under the railway bridge at Waterloo." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Inter:wght@400;500;600;700&family=Pacifico&display=swap" },
     ],
   }),
   shellComponent: RootShell,
@@ -110,7 +119,7 @@ function RootShell({ children }: { children: ReactNode }) {
       <head>
         <HeadContent />
       </head>
-      <body>
+      <body className="film-grain">
         {children}
         <Scripts />
       </body>
@@ -124,7 +133,16 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[110] focus:rounded-full focus:bg-amber focus:px-4 focus:py-2 focus:text-navy">Skip to content</a>
+      <Loader />
+      <SmoothScroll />
+      <Header />
+      <main id="main">
+        <Outlet />
+      </main>
+      <Footer />
+      <MobileBar />
+      <DemoLabel />
     </QueryClientProvider>
   );
 }

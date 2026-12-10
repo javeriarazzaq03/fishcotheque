@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- All restaurant content (menu, hours, contact, ratings, links, model list) lives in src/data/site.ts; components read from it. Why: owner edits one file.
+- 3D scenes live in src/components/three and mount only through SceneMount (lazy, paused off screen, image fallback for no WebGL / reduced motion). Why: performance and mobile.
+- Photo placeholders render until a model's `available` flag in site.ts is true, then the Draco .glb in /public/models loads. Why: no plain primitives as stand-ins.
+- Routing uses TanStack Router (the stack's fixed router), not React Router.
