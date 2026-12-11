@@ -85,7 +85,7 @@
 }
 
 :root {
-  --radius: 0.25rem;
+  --radius: 0.9rem;
   --navy: oklch(0.235 0.06 258);
   --navy-deep: oklch(0.18 0.05 258);
   --cream: oklch(0.966 0.015 88);
@@ -115,8 +115,8 @@
   --chart-1: var(--amber); --chart-2: var(--red); --chart-3: var(--navy); --chart-4: var(--steel); --chart-5: var(--cream);
   --sidebar: var(--cream); --sidebar-foreground: var(--navy); --sidebar-primary: var(--red); --sidebar-primary-foreground: var(--cream);
   --sidebar-accent: var(--muted); --sidebar-accent-foreground: var(--navy); --sidebar-border: var(--border); --sidebar-ring: var(--ring);
-  --shadow-retro: none;
-  --shadow-card: none;
+  --shadow-retro: 0 5px 0 0 var(--navy-deep);
+  --shadow-card: 0 20px 40px -20px color-mix(in oklab, var(--navy) 45%, transparent);
   --glow-amber: 0 0 24px color-mix(in oklab, var(--amber) 60%, transparent);
 }
 
@@ -134,7 +134,7 @@
 @layer base {
   html { scroll-behavior: auto; }
   body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
-  h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 400; letter-spacing: 0; }
+  h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 400; letter-spacing: 0.01em; }
 }
 
 /* Maritime wallpaper: anchors, waves and rope, drawn in SVG */
@@ -148,15 +148,18 @@
 }
 @utility chalkboard {
   background-color: var(--chalk);
-  border: 1px solid var(--chalk);
+  background-image: radial-gradient(circle at 30% 20%, color-mix(in oklab, white 8%, transparent), transparent 60%),
+    radial-gradient(circle at 80% 90%, color-mix(in oklab, white 5%, transparent), transparent 50%);
+  border: 10px solid oklch(0.45 0.08 50);
+  box-shadow: inset 0 0 40px oklch(0 0 0 / 50%);
 }
 @utility btn-retro {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
-  border-radius: 2px; padding: 0.8rem 1.5rem; font-weight: 600; letter-spacing: 0;
-  border: 1px solid transparent; box-shadow: none;
+  border-radius: 999px; padding: 0.8rem 1.5rem; font-weight: 700; letter-spacing: 0.02em;
+  border: 2px solid var(--navy-deep); box-shadow: var(--shadow-retro);
   transition: transform 120ms ease, box-shadow 120ms ease, filter 120ms ease;
   &:hover { filter: brightness(1.06); }
-  &:active { transform: translateY(1px); }
+  &:active { transform: translateY(4px); box-shadow: 0 1px 0 0 var(--navy-deep); }
   &:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
 }
 @utility text-neon {
@@ -164,21 +167,6 @@
   text-shadow: 0 0 6px var(--red), 0 0 18px var(--red), 0 0 40px var(--red);
 }
 
-.shop-hero { height: 570px; }
-.shop-title { font-size: 88px; line-height: 1.15; }
-.shop-photo-shade { background: linear-gradient(to bottom, color-mix(in oklab, var(--navy-deep) 48%, transparent), transparent 45%, color-mix(in oklab, var(--navy-deep) 88%, transparent)); }
-main .rounded-3xl, main .rounded-2xl, main .rounded-xl { border-radius: 3px; }
-main section.border-2, main article.border-2 { border-width: 1px; }
-main .font-script { font-family: var(--font-sans); font-size: 14px; font-weight: 600; }
-main .pattern-checks { height: 1px; background: var(--border); }
-@media (max-width: 639px) {
-  .shop-hero { height: 510px; }
-  .shop-title { font-size: 39px; }
-  .shop-hero > img { object-position: 60% center; }
-}
-@media (min-width: 640px) and (max-width: 1023px) {
-  .shop-title { font-size: 64px; }
-}
 /* Soft film grain */
 .film-grain::after {
   content: ""; position: fixed; inset: -50%; pointer-events: none; z-index: 60; opacity: 0.07;
