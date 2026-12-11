@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Search, Leaf, AlertTriangle } from "lucide-react";
 import { menu, site, ASK } from "@/data/site";
 import { PageHero } from "@/components/site/Section";
-import { TiltCard } from "@/components/site/TiltCard";
+import { Button } from "@/components/ui/button";
 import { OrderButtons } from "@/components/site/OrderButtons";
 
 type MenuSearch = { cat?: string; q?: string; veg?: boolean };
@@ -71,15 +71,15 @@ function MenuPage() {
               <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
               <input type="search" value={q} onChange={(e) => set({ q: e.target.value })} placeholder="Search cod, pie, milkshake…" className="w-full rounded-full border-2 border-navy bg-card py-2.5 pl-10 pr-4 outline-hidden focus-visible:ring-3 focus-visible:ring-ring" />
             </label>
-            <button type="button" aria-pressed={veg} onClick={() => set({ veg: !veg })} className={`btn-retro py-2.5 text-sm ${veg ? "bg-amber text-navy" : "bg-card text-navy"}`}>
+            <Button variant="outline" type="button" aria-pressed={veg} onClick={() => set({ veg: !veg })} className={`btn-retro h-auto py-2.5 text-sm ${veg ? "bg-amber text-navy" : "bg-card text-navy"}`}>
               <Leaf className="h-4 w-4" aria-hidden="true" /> Vegetarian (TBC)
-            </button>
+            </Button>
           </div>
           <div role="tablist" aria-label="Menu categories" className="mt-3 flex gap-2 overflow-x-auto pb-1">
             {[{ id: "all", title: "All" }, ...menu].map((c) => (
-              <button key={c.id} role="tab" type="button" aria-selected={cat === c.id} onClick={() => set({ cat: c.id })} className={`shrink-0 rounded-full border-2 border-navy px-4 py-1.5 text-sm font-semibold transition-colors ${cat === c.id ? "bg-navy text-cream" : "bg-card text-navy hover:bg-muted"}`}>
+              <Button key={c.id} variant="ghost" role="tab" type="button" aria-selected={cat === c.id} onClick={() => set({ cat: c.id })} className={`shrink-0 rounded-none border-b px-4 py-1.5 text-sm font-semibold transition-colors ${cat === c.id ? "border-primary text-primary" : "border-transparent text-foreground hover:bg-muted"}`}>
                 {c.title}
-              </button>
+              </Button>
             ))}
           </div>
         </div>
@@ -91,19 +91,17 @@ function MenuPage() {
             <section key={c.id} aria-labelledby={`h-${c.id}`}>
               <h2 id={`h-${c.id}`} className="text-3xl">{c.title}</h2>
               {c.subtitle && <p className="font-script text-lg text-red">{c.subtitle}</p>}
-              <ul className="mt-5 grid gap-4 sm:grid-cols-2">
+              <ul className="mt-5 grid gap-x-10 sm:grid-cols-2">
                 {c.items.map((i) => (
                   <li key={i.name}>
-                    <TiltCard>
-                      <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-4 rounded-2xl border-2 border-navy bg-card p-4 shadow-[var(--shadow-retro)]">
+                      <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-4 border-b border-border py-5">
                         <div className="min-w-0">
                           <h3 className="font-sans text-base font-bold">{i.name}</h3>
                           {i.note && <p className="text-sm text-muted-foreground">{i.note}</p>}
                           {i.vegetarianTbc && <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-muted px-2 py-0.5 text-xs font-semibold"><Leaf className="h-3 w-3" aria-hidden="true" /> Vegetarian (to be confirmed)</span>}
                         </div>
-                        <p className={`text-right text-sm font-bold ${i.price ? "text-red" : "text-muted-foreground"}`}>{i.price ?? ASK}</p>
+                        <p className={`max-w-40 text-right text-sm font-semibold ${i.price ? "text-red" : "text-muted-foreground"}`}>{i.price ?? ASK}</p>
                       </div>
-                    </TiltCard>
                   </li>
                 ))}
               </ul>

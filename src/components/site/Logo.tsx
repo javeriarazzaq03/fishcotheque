@@ -11,8 +11,7 @@ export function FishMark({ className = "h-8 w-8" }: { className?: string }) {
 export function Logo() {
   return (
     <span className="flex items-center gap-2">
-      <FishMark className="h-9 w-9 shrink-0" />
-      <span className="font-display text-xl leading-none text-cream sm:text-2xl">Fishcotheque</span>
+      <span className="font-display text-xl leading-none text-primary sm:text-2xl">Fishcotheque</span>
     </span>
   );
 }

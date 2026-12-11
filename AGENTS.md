@@ -34,3 +34,4 @@ use the editor.
 - 3D scenes live in src/components/three and mount only through SceneMount (lazy, paused off screen, image fallback for no WebGL / reduced motion). Why: performance and mobile.
 - Photo placeholders render until a model's `available` flag in site.ts is true, then the Draco .glb in /public/models loads. Why: no plain primitives as stand-ins.
 - Routing uses TanStack Router (the stack's fixed router), not React Router.
+- Keep the home page photo-led and use native scrolling without an entrance loader; immediate access to food and visiting information takes priority over decorative effects.
