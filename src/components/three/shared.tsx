@@ -3,6 +3,7 @@ import { Canvas, useFrame, useThree, type ThreeElements } from "@react-three/fib
 import { ContactShadows, Environment, Lightformer, RoundedBox, useGLTF, useTexture } from "@react-three/drei";
 import { EffectComposer, Bloom, Vignette, DepthOfField, Noise } from "@react-three/postprocessing";
 import * as THREE from "three";
+import { useThemeColor } from "./use-theme-color";
 
 /** Canvas with ACES tone mapping, HDR studio environment, capped pixel ratio and pause support. */
 export function Stage({
@@ -28,6 +29,8 @@ export function Stage({
   bloom?: number;
   shadows?: boolean;
 }) {
+  const background = useThemeColor(bg === "#F8F4EA" ? "--cream" : bg === "#07152a" ? "--navy-deep" : "--navy");
+  const accent = useThemeColor("--amber");
   return (
     <Canvas
       frameloop={active ? "always" : "never"}
@@ -37,11 +40,11 @@ export function Stage({
     >
       <Environment resolution={lowPower ? 64 : 256}>
         <Lightformer intensity={3} position={[0, 4, 2]} scale={[8, 2, 1]} color="#fff1d6" />
-        <Lightformer intensity={2} position={[-5, 1, -1]} rotation-y={Math.PI / 2} scale={[6, 3, 1]} color="#E8A33D" />
-        <Lightformer intensity={1.5} position={[5, 0, 1]} rotation-y={-Math.PI / 2} scale={[6, 3, 1]} color="#8fb3ff" />
+        <Lightformer intensity={2} position={[-5, 1, -1]} rotation-y={Math.PI / 2} scale={[6, 3, 1]} color={accent} />
+        <Lightformer intensity={1.5} position={[5, 0, 1]} rotation-y={-Math.PI / 2} scale={[6, 3, 1]} color={accent} />
       </Environment>
-      <color attach="background" args={[bg]} />
-      <fog attach="fog" args={[bg, 9, 20]} />
+      <primitive attach="background" object={background} />
+      <fog attach="fog" args={[background, 9, 20]} />
       <ambientLight intensity={0.3} />
       <directionalLight position={[3, 5, 4]} intensity={1.4} color="#ffe2b0" />
       {children}
@@ -87,13 +90,14 @@ export function useParallax(strength = 0.25) {
 /** Photo placeholder mounted in a lacquered tray frame, so it reads as an object in the scene. */
 export function PhotoPlate({ url, width = 3, height = 3, frame = true, ...props }: { url: string; width?: number; height?: number; frame?: boolean } & ThreeElements["group"]) {
   const tex = useTexture(url);
+  const frameColor = useThemeColor("--navy");
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = 8;
   return (
     <group {...props}>
       {frame && (
         <RoundedBox args={[width + 0.18, height + 0.18, 0.12]} radius={0.08} smoothness={4} position={[0, 0, -0.07]}>
-          <meshPhysicalMaterial color="#0B1F3A" roughness={0.25} metalness={0.2} clearcoat={1} clearcoatRoughness={0.15} />
+          <meshPhysicalMaterial color={frameColor} roughness={0.25} metalness={0.2} clearcoat={1} clearcoatRoughness={0.15} />
         </RoundedBox>
       )}
       <mesh>

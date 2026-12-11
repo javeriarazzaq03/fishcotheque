@@ -90,7 +90,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "Fishcotheque · Retro fish & chips under the Waterloo railway bridge" },
       { name: "description", content: "Concept demo for Fishcotheque, the retro fish and chip shop at 79A Waterloo Rd, London." },
       { name: "robots", content: "noindex, nofollow" },
-      { name: "theme-color", content: "#0B1F3A" },
+      { name: "theme-color", content: "#173D32" },
       { property: "og:title", content: "Fishcotheque (concept demo)" },
       { property: "og:description", content: "Retro fish & chips under the railway bridge at Waterloo." },
       { property: "og:type", content: "website" },

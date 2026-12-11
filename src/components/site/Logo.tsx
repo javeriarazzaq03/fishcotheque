@@ -1,9 +1,10 @@
 export function FishMark({ className = "h-8 w-8" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
-      <circle cx="32" cy="32" r="30" fill="var(--red)" stroke="var(--cream)" strokeWidth="3" />
-      <path d="M14 32c6-9 18-12 28-6l8-6v24l-8-6c-10 6-22 3-28-6z" fill="var(--amber)" stroke="var(--navy-deep)" strokeWidth="2" strokeLinejoin="round" />
-      <circle cx="22" cy="30" r="2.4" fill="var(--navy-deep)" />
+    <svg viewBox="0 0 64 64" className={className} aria-hidden="true" fill="none" stroke="var(--amber)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M7 29c12-16 28-16 40-2l10-9v22l-10-9C35 45 19 45 7 29Z" />
+      <path d="M26 18c-4 6-4 16 0 22M28 15l9-7 4 12" />
+      <circle cx="17" cy="27" r="1.7" fill="var(--amber)" stroke="none" />
+      <path d="M7 50c5-4 10 4 15 0s10 4 15 0 10 4 15 0" strokeWidth="2" />
     </svg>
   );
 }
