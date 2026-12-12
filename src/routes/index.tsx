@@ -67,7 +67,7 @@ function Hero() {
           </div>
           <div className="mt-6"><OpenBadge /></div>
         </div>
-        <SceneMount load={loadHero} fallback={images.hero} alt="Golden battered cod and chips in a paper-lined tray with lemon and vinegar" className="order-1 aspect-square w-full lg:order-2" priority />
+        <SceneMount load={loadHero} fallback={images.hero} alt="Battered fish, salad and chips at Fishcotheque" className="order-1 aspect-square w-full lg:order-2" priority />
       </div>
       <ArchDivider fill="var(--cream)" />
     </section>
@@ -153,8 +153,8 @@ function Signatures() {
             <TiltCard key={d.name}>
               <article className="overflow-hidden rounded-3xl border-2 border-navy bg-card shadow-[var(--shadow-card)]">
                 <div className="relative">
-                  <img src={d.image} alt={d.name} loading="lazy" className="aspect-[4/3] w-full object-cover" />
-                  <span className="absolute left-3 top-3 rounded-full bg-navy/80 px-2 py-0.5 text-[10px] font-semibold uppercase text-cream">Sample image</span>
+                  <img src={d.image} alt={d.alt} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+                  {d.sample && <span className="absolute left-3 top-3 rounded-full bg-navy/80 px-2 py-0.5 text-[10px] font-semibold uppercase text-cream">Sample image</span>}
                 </div>
                 <div className="pattern-checks h-2" aria-hidden="true" />
                 <div className="flex items-center justify-between gap-3 p-5">
@@ -198,7 +198,7 @@ function ArchSection() {
           <h2 className="mt-2 text-4xl sm:text-5xl">Find the neon under the railway bridge</h2>
         </div>
         <div className="relative mt-10">
-          <SceneMount load={loadArch} fallback={images.arch} alt="The shop front under a brick and steel railway arch at dusk, warm window light" className="aspect-[4/3] w-full sm:aspect-[16/9]" />
+          <SceneMount load={loadArch} fallback={images.arch} alt="Fishcotheque sign above the Waterloo Road entrance" className="aspect-[4/3] w-full sm:aspect-[16/9]" />
           <p className="text-neon pointer-events-none absolute inset-x-0 bottom-[18%] text-center font-script text-4xl sm:text-6xl" aria-hidden="true">Fishcotheque</p>
         </div>
         <p className="mt-4 text-center text-sm text-cream/60">{site.address.line1}, {site.address.line2}. {site.address.note}.</p>

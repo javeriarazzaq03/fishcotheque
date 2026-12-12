@@ -1,16 +1,22 @@
 // All restaurant content lives here so it is easy to change.
-import heroImg from "@/assets/hero.jpg.asset.json";
+import heroImg from "@/assets/real-fish-and-chips.png.asset.json";
 import step1 from "@/assets/step1.jpg.asset.json";
 import step2 from "@/assets/step2.jpg.asset.json";
 import step3 from "@/assets/step3.jpg.asset.json";
 import step4 from "@/assets/step4.jpg.asset.json";
 import crunch from "@/assets/crunch.jpg.asset.json";
-import arch from "@/assets/arch.jpg.asset.json";
+import arch from "@/assets/real-restaurant-front.png.asset.json";
 import mars from "@/assets/mars.jpg.asset.json";
-import interior from "@/assets/interior.jpg.asset.json";
+import interior from "@/assets/real-dining-room.png.asset.json";
 import pie from "@/assets/pie.jpg.asset.json";
 import scampi from "@/assets/scampi.jpg.asset.json";
-import dessert2 from "@/assets/dessert2.jpg.asset.json";
+import dessert2 from "@/assets/real-pudding.png.asset.json";
+import printedMenu from "@/assets/real-printed-menu.png.asset.json";
+import neonSign from "@/assets/real-neon-sign.png.asset.json";
+import seafood from "@/assets/real-seafood-and-chips.png.asset.json";
+import shopWindow from "@/assets/real-shop-window.png.asset.json";
+import retroDecor from "@/assets/real-retro-decor.png.asset.json";
+import burger from "@/assets/real-burger-and-chips.png.asset.json";
 
 export const images = {
   hero: heroImg.url,
@@ -25,6 +31,12 @@ export const images = {
   pie: pie.url,
   scampi: scampi.url,
   dessert2: dessert2.url,
+  printedMenu: printedMenu.url,
+  neonSign: neonSign.url,
+  seafood: seafood.url,
+  shopWindow: shopWindow.url,
+  retroDecor: retroDecor.url,
+  burger: burger.url,
 };
 
 export const settings = {
@@ -213,12 +225,12 @@ export const menu: MenuCategory[] = [
 ];
 
 export const signatureDishes = [
-  { name: "Cod & Chips", price: "From £20.95", image: images.hero },
-  { name: "Haddock & Chips", price: "Large £22.95", image: images.step4 },
-  { name: "Wholetail Scampi", price: "Starter £8.95", image: images.scampi },
-  { name: "Steak & Kidney Pie", price: "£12.95", image: images.pie },
-  { name: "Deep-Fried Mars Bar", price: "About £5.95", image: images.mars },
-  { name: "Sticky Toffee Pudding", price: "£6.95", image: images.dessert2 },
+  { name: "Cod & Chips", price: "From £20.95", image: images.hero, sample: false, alt: "Battered fish with salad and a separate plate of chips at Fishcotheque" },
+  { name: "Haddock & Chips", price: "Large £22.95", image: images.step4, sample: true, alt: "Haddock and chips, illustrative photo" },
+  { name: "Wholetail Scampi", price: "Starter £8.95", image: images.scampi, sample: true, alt: "Wholetail scampi, illustrative photo" },
+  { name: "Steak & Kidney Pie", price: "£12.95", image: images.pie, sample: true, alt: "Pie and chips, illustrative photo" },
+  { name: "Deep-Fried Mars Bar", price: "About £5.95", image: images.mars, sample: true, alt: "Deep-fried Mars Bar, illustrative photo" },
+  { name: "Sticky Toffee Pudding", price: "£6.95", image: images.dessert2, sample: false, alt: "Pudding topped with ice cream and sauce at Fishcotheque" },
 ];
 
 export const storySteps = [
@@ -238,16 +250,16 @@ export const timeline = [
 
 export type GalleryItem = { src: string; alt: string; category: "Food" | "Interior" | "Exterior"; tall?: boolean };
 export const gallery: GalleryItem[] = [
-  { src: images.hero, alt: "Cod and chips in a paper-lined tray", category: "Food", tall: true },
-  { src: images.interior, alt: "Retro nautical dining room", category: "Interior" },
-  { src: images.arch, alt: "Shop front under the railway arch at dusk", category: "Exterior" },
-  { src: images.crunch, alt: "Battered fish split open", category: "Food" },
-  { src: images.mars, alt: "Deep-fried Mars bar with ice cream", category: "Food", tall: true },
-  { src: images.pie, alt: "Pie and chips with gravy", category: "Food" },
-  { src: images.step3, alt: "Fish frying in bubbling oil", category: "Food" },
-  { src: images.scampi, alt: "Wholetail scampi and chips", category: "Food", tall: true },
-  { src: images.dessert2, alt: "Sticky toffee pudding", category: "Food" },
-  { src: images.step1, alt: "Fresh fillet on ice", category: "Food" },
+  { src: images.hero, alt: "Battered fish, salad and chips at Fishcotheque", category: "Food" },
+  { src: images.interior, alt: "Guests in the Fishcotheque dining room", category: "Interior" },
+  { src: images.arch, alt: "Fishcotheque sign above the Waterloo Road entrance", category: "Exterior" },
+  { src: images.dessert2, alt: "Pudding with ice cream and sauce", category: "Food", tall: true },
+  { src: images.neonSign, alt: "Fishcotheque neon fish sign", category: "Interior" },
+  { src: images.seafood, alt: "Battered seafood, onion rings, salad and chips", category: "Food" },
+  { src: images.shopWindow, alt: "Colourful Fishcotheque shop window", category: "Exterior" },
+  { src: images.retroDecor, alt: "Model buses, cars and vintage posters inside Fishcotheque", category: "Interior" },
+  { src: images.burger, alt: "Burger and chips at Fishcotheque", category: "Food" },
+  { src: images.printedMenu, alt: "Fishcotheque printed restaurant menu", category: "Interior", tall: true },
 ];
 
 /**

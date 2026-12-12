@@ -48,7 +48,7 @@ export function Footer() {
         </div>
         <div className="border-t border-cream/10 px-4 py-5 text-center text-xs text-cream/60">
           <p className="font-semibold text-amber">{site.demoLabel}</p>
-          <p className="mt-1">Sample images are illustrative. Prices may change, please check in store.</p>
+          <p className="mt-1">Restaurant photos supplied by the user; labelled sample images remain illustrative. Prices may change, please check in store.</p>
         </div>
       </div>
     </footer>

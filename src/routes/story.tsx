@@ -47,8 +47,7 @@ function StoryPage() {
       <section className="bg-navy text-cream">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 lg:grid-cols-2">
           <div className="relative">
-            <img src={images.interior} alt="Retro nautical dining room" loading="lazy" className="rounded-3xl border-4 border-amber object-cover" />
-            <span className="absolute left-4 top-4 rounded-full bg-navy/80 px-2 py-0.5 text-[10px] font-semibold uppercase">Sample image</span>
+            <img src={images.interior} alt="Guests in the Fishcotheque dining room" loading="lazy" className="w-full rounded-3xl border-4 border-amber object-cover" />
           </div>
           <div>
             <p className="font-script text-2xl text-amber">The atmosphere</p>
