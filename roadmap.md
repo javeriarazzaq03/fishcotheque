@@ -7,3 +7,8 @@
 - [x] Upload all ten supplied photos and use them in the gallery.
 - [x] Replace matching home and story photos without changing layout, colours, logo or 3D scenes.
 - [x] Verify all ten photos load, gallery viewing and filtering work, 3D remains visible, and desktop/mobile pages have no horizontal overflow (7 tests passed).
+
+# AI photo sharpening
+- [x] Enhance the ten original uploads, retaining original faces and uncertain lettering; use conventional sharpening for the menu to avoid invented prices.
+- [x] Inspect results and use suitable enhancements in place of the small originals; disclose AI enhancement in the footer.
+- [x] Check photo loading and desktop/mobile appearance: all ten photos load, lightbox and filters work, no page errors or horizontal overflow; 7 existing tests pass.

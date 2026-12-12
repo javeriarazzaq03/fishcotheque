@@ -1,22 +1,22 @@
 // All restaurant content lives here so it is easy to change.
-import heroImg from "@/assets/real-fish-and-chips.png.asset.json";
+import heroImg from "@/assets/real-fish-and-chips-enhanced.webp.asset.json";
 import step1 from "@/assets/step1.jpg.asset.json";
 import step2 from "@/assets/step2.jpg.asset.json";
 import step3 from "@/assets/step3.jpg.asset.json";
 import step4 from "@/assets/step4.jpg.asset.json";
 import crunch from "@/assets/crunch.jpg.asset.json";
-import arch from "@/assets/real-restaurant-front.png.asset.json";
+import arch from "@/assets/real-restaurant-front-enhanced.webp.asset.json";
 import mars from "@/assets/mars.jpg.asset.json";
-import interior from "@/assets/real-dining-room.png.asset.json";
+import interior from "@/assets/real-dining-room-enhanced.webp.asset.json";
 import pie from "@/assets/pie.jpg.asset.json";
 import scampi from "@/assets/scampi.jpg.asset.json";
-import dessert2 from "@/assets/real-pudding.png.asset.json";
-import printedMenu from "@/assets/real-printed-menu.png.asset.json";
-import neonSign from "@/assets/real-neon-sign.png.asset.json";
-import seafood from "@/assets/real-seafood-and-chips.png.asset.json";
-import shopWindow from "@/assets/real-shop-window.png.asset.json";
-import retroDecor from "@/assets/real-retro-decor.png.asset.json";
-import burger from "@/assets/real-burger-and-chips.png.asset.json";
+import dessert2 from "@/assets/real-pudding-enhanced.webp.asset.json";
+import printedMenu from "@/assets/real-printed-menu-enhanced.webp.asset.json";
+import neonSign from "@/assets/real-neon-sign-enhanced.webp.asset.json";
+import seafood from "@/assets/real-seafood-and-chips-enhanced.webp.asset.json";
+import shopWindow from "@/assets/real-shop-window-enhanced.webp.asset.json";
+import retroDecor from "@/assets/real-retro-decor-enhanced.webp.asset.json";
+import burger from "@/assets/real-burger-and-chips-enhanced.webp.asset.json";
 
 export const images = {
   hero: heroImg.url,
@@ -48,6 +48,7 @@ export const site = {
   name: "Fishcotheque",
   tagline: "London's iconic retro fish & chip shop under the railway bridge",
   demoLabel: "Concept demo. Not the official Fishcotheque website.",
+  photoNotice: "Supplied restaurant photos have been AI-enhanced; fine details may differ. Menu photo uses conventional sharpening to avoid invented text. Labelled sample images remain illustrative. Prices may change, please check in store.",
   address: {
     line1: "79A Waterloo Rd",
     line2: "South Bank, London SE1 8UD",
