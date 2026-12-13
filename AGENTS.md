@@ -37,3 +37,4 @@ use the editor.
 - Three.js scene backgrounds and tray frames derive colours from global CSS tokens via useThemeColor; converting OKLCH through canvas keeps 3D and page theming consistent.
 - Keep photo sources and sample flags in site.ts; only label illustrative dish photos as samples. Why: real restaurant uploads and remaining concept images must not be confused.
 - Size the shop-front photo from the live Three.js viewport with aspect-preserving cover, and keep its neon caption outside the image. Why: resizing must not leave blank canvas space or obscure the real signage.
+- Apply maritime wallpaper masks only to a decorative pseudo-element, never to content containers. Why: headings, links and loading status must remain fully visible above the pattern.

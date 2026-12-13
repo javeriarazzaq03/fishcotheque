@@ -16,3 +16,7 @@
 # Desktop shop-front section
 - [x] Fit the shop-front photo to the full scene width without stretching or empty space.
 - [x] Keep the neon lettering separate from the real storefront signage; verified at 1440px, 1920px, 390px, after resizing, and with reduced motion. No page errors or horizontal overflow; 7 tests pass.
+
+# Empty patterned area above the footer
+- [x] Restore the text and order buttons hidden by the wallpaper mask; wallpaper must never hide words or buttons. Read all uses: home decoration, final order section, shared footer, shared headings on Menu/Story/Gallery/Visit, and loading screen. All now use the corrected decorative-only mask.
+- [x] Check the bottom of the home page and menu heading on desktop and mobile: visible order buttons and footer content, no horizontal overflow or page errors; build OK and 7 tests pass.
