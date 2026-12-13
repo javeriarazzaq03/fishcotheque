@@ -15,7 +15,6 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { MobileBar } from "@/components/site/MobileBar";
-import { Loader } from "@/components/site/Loader";
 import { SmoothScroll } from "@/components/site/SmoothScroll";
 
 function NotFoundComponent() {
@@ -133,7 +132,6 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[110] focus:rounded-full focus:bg-amber focus:px-4 focus:py-2 focus:text-navy">Skip to content</a>
-      <Loader />
       <SmoothScroll />
       <Header />
       <main id="main">
