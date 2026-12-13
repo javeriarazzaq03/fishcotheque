@@ -20,3 +20,7 @@
 # Empty patterned area above the footer
 - [x] Restore the text and order buttons hidden by the wallpaper mask; wallpaper must never hide words or buttons. Read all uses: home decoration, final order section, shared footer, shared headings on Menu/Story/Gallery/Visit, and loading screen. All now use the corrected decorative-only mask.
 - [x] Check the bottom of the home page and menu heading on desktop and mobile: visible order buttons and footer content, no horizontal overflow or page errors; build OK and 7 tests pass.
+
+# Remove visible disclaimers
+- [x] Remove the footer demo/photo disclaimer block and floating demo badge across all pages; preserve other content and noindex.
+- [x] Verify Home, Menu, Story, Gallery and Visit at 1920px and 390px: disclaimers absent, contact information preserved and noindex unchanged; build OK and 7 tests pass.

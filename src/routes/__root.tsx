@@ -15,7 +15,6 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { MobileBar } from "@/components/site/MobileBar";
-import { DemoLabel } from "@/components/site/DemoLabel";
 import { Loader } from "@/components/site/Loader";
 import { SmoothScroll } from "@/components/site/SmoothScroll";
 
@@ -142,7 +141,6 @@ function RootComponent() {
       </main>
       <Footer />
       <MobileBar />
-      <DemoLabel />
     </QueryClientProvider>
   );
 }

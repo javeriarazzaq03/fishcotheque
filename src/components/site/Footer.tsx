@@ -46,10 +46,6 @@ export function Footer() {
             </ul>
           </div>
         </div>
-        <div className="border-t border-cream/10 px-4 py-5 text-center text-xs text-cream/60">
-          <p className="font-semibold text-amber">{site.demoLabel}</p>
-          <p className="mt-1">{site.photoNotice}</p>
-        </div>
       </div>
     </footer>
   );
