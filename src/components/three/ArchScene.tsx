@@ -1,7 +1,8 @@
 import { useMemo, useRef } from "react";
-import { useFrame } from "@react-three/fiber";
+import { useFrame, useThree } from "@react-three/fiber";
+import { Image } from "@react-three/drei";
 import * as THREE from "three";
-import { Stage, PhotoPlate, useParallax } from "./shared";
+import { Stage, useParallax } from "./shared";
 import type { SceneProps } from "./SceneMount";
 import { images } from "@/data/site";
 
@@ -40,18 +41,18 @@ function Train() {
 
 function ArchContent() {
   const group = useParallax(0.12);
+  const { viewport } = useThree();
   return (
       <group ref={group}>
-        <PhotoPlate url={images.arch} width={6.4} height={3.6} frame={false} />
+        <Image url={images.arch} scale={[viewport.width * 1.08, viewport.height * 1.08]} toneMapped={false} />
         <Train />
-        <pointLight position={[0, -0.6, 1.5]} intensity={3} color="#ffb35c" distance={5} />
       </group>
   );
 }
 
 export default function ArchScene({ active, lowPower }: SceneProps) {
   return (
-    <Stage active={active} lowPower={lowPower} camera={[0, 0, 5.6]} shadows={false} bloom={1.1} bg="#07152a">
+    <Stage active={active} lowPower={lowPower} camera={[0, 0, 5.6]} shadows={false} post={false} bg="#07152a">
       <ArchContent />
     </Stage>
   );
