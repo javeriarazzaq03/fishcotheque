@@ -1,42 +1,23 @@
 // All restaurant content lives here so it is easy to change.
-import heroImg from "@/assets/real-fish-and-chips-enhanced.webp.asset.json";
-import step1 from "@/assets/step1.jpg.asset.json";
-import step2 from "@/assets/step2.jpg.asset.json";
-import step3 from "@/assets/step3.jpg.asset.json";
-import step4 from "@/assets/step4.jpg.asset.json";
-import crunch from "@/assets/crunch.jpg.asset.json";
-import arch from "@/assets/real-restaurant-front-enhanced.webp.asset.json";
-import mars from "@/assets/mars.jpg.asset.json";
-import interior from "@/assets/real-dining-room-enhanced.webp.asset.json";
-import pie from "@/assets/pie.jpg.asset.json";
-import scampi from "@/assets/scampi.jpg.asset.json";
-import dessert2 from "@/assets/real-pudding-enhanced.webp.asset.json";
-import printedMenu from "@/assets/real-printed-menu-enhanced.webp.asset.json";
-import neonSign from "@/assets/real-neon-sign-enhanced.webp.asset.json";
-import seafood from "@/assets/real-seafood-and-chips-enhanced.webp.asset.json";
-import shopWindow from "@/assets/real-shop-window-enhanced.webp.asset.json";
-import retroDecor from "@/assets/real-retro-decor-enhanced.webp.asset.json";
-import burger from "@/assets/real-burger-and-chips-enhanced.webp.asset.json";
-
 export const images = {
-  hero: heroImg.url,
-  step1: step1.url,
-  step2: step2.url,
-  step3: step3.url,
-  step4: step4.url,
-  crunch: crunch.url,
-  arch: arch.url,
-  mars: mars.url,
-  interior: interior.url,
-  pie: pie.url,
-  scampi: scampi.url,
-  dessert2: dessert2.url,
-  printedMenu: printedMenu.url,
-  neonSign: neonSign.url,
-  seafood: seafood.url,
-  shopWindow: shopWindow.url,
-  retroDecor: retroDecor.url,
-  burger: burger.url,
+  hero: "/images/real-fish-and-chips-enhanced.webp",
+  step1: "/images/step1.jpg",
+  step2: "/images/step2.jpg",
+  step3: "/images/step3.jpg",
+  step4: "/images/step4.jpg",
+  crunch: "/images/crunch.jpg",
+  arch: "/images/real-restaurant-front-enhanced.webp",
+  mars: "/images/mars.jpg",
+  interior: "/images/real-dining-room-enhanced.webp",
+  pie: "/images/pie.jpg",
+  scampi: "/images/scampi.jpg",
+  dessert2: "/images/real-pudding-enhanced.webp",
+  printedMenu: "/images/real-printed-menu-enhanced.webp",
+  neonSign: "/images/real-neon-sign-enhanced.webp",
+  seafood: "/images/real-seafood-and-chips-enhanced.webp",
+  shopWindow: "/images/real-shop-window-enhanced.webp",
+  retroDecor: "/images/real-retro-decor-enhanced.webp",
+  burger: "/images/real-burger-and-chips-enhanced.webp",
 };
 
 export const settings = {
